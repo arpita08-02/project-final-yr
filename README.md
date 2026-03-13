@@ -99,11 +99,6 @@ Contributions are welcome!
 
 ---
 
-## 📞 Contact
-
-Created by **Shuban Borkar**. Reach out via [GitHub Issues](https://github.com/shubanborkar/EV-Charge-Demand/issues) for questions or suggestions.
-
----
 
 ## 📄 License
 
