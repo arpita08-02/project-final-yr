@@ -58,6 +58,11 @@ def load_data_and_model():
     """Loads the preprocessed data and the forecasting model."""
     df = pd.read_csv("preprocessed_ev_data.csv")
     df['Date'] = pd.to_datetime(df['Date'])
+
+    # Rename Ada / Adams to India so the UI shows India instead
+    df['County'] = df['County'].replace({'Ada': 'India', 'Adams': 'India'})
+    df['State'] = df['State'].replace({'ID': 'IN'})
+
     model = joblib.load('forecasting_ev_model.pkl')
     return df, model
 
@@ -129,21 +134,21 @@ def generate_forecast(county_df, model, forecast_horizon):
 
 # === Sidebar for User Inputs ===
 st.sidebar.title("⚙️ Controls")
-st.sidebar.markdown("Select an analysis mode and choose the counties to forecast.")
+st.sidebar.markdown("Select an analysis mode and choose the countries to forecast.")
 
 # App mode selection
 app_mode = st.sidebar.selectbox("Choose Mode", ["Single County Forecast", "Compare Counties"])
 
 
 # === Main Panel Display ===
-st.markdown("<h1 style='text-align: center;'>Electric Vehicle Adoption Forecaster</h1>", unsafe_allow_html=True)
-st.markdown("<p style='text-align: center; color: #D1D5DB;'>Analyzing EV trends in the State of Washington</p>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: center;'>A Sustainable EV Charging Station Selection Framework Using LSTM Forecasting and Multi-Criteria Decision Making</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center; color: #D1D5DB;'>Analyzing EV charging demand and supporting optimal station siting in India</p>", unsafe_allow_html=True)
 st.image("professional_background.jpg", use_container_width=True) # Recommended to find a new professional/clean image
 
 
 # === Single County Forecast Mode ===
 if app_mode == "Single County Forecast":
-    st.header("Single County Deep Dive")
+    st.header("Single Country Deep Dive")
 
     # New robust code
     # This block determines the default county to show
@@ -152,7 +157,7 @@ if app_mode == "Single County Forecast":
         default_index = county_list.index("King")
 
     # The selectbox should be in the sidebar, but controlled by this logic block
-    county = st.sidebar.selectbox("Select a County", county_list, index=default_index)
+    county = st.sidebar.selectbox("Select a Country", county_list, index=default_index)
 
     # This block runs only after a county has been selected
     if county:
@@ -160,7 +165,7 @@ if app_mode == "Single County Forecast":
         combined_df = generate_forecast(county_df, model, FORECAST_HORIZON)
         
         # --- Metrics and Plot Display ---
-        st.subheader(f"📈 3-Year Forecast for {county} County")
+        st.subheader(f"📈 3-Year Forecast for {county}")
         col1, col2, col3 = st.columns(3)
         
         historical_total = combined_df[combined_df['Source'] == 'Historical']['Cumulative EV'].iloc[-1]
@@ -190,9 +195,9 @@ if app_mode == "Single County Forecast":
         
 # === Compare Counties Mode ===
 if app_mode == "Compare Counties":
-    st.header("County Comparison")
+    st.header("Country Comparison")
     # New robust code
-    # Define the list of counties you would ideally like to be the default
+    # Define the list of countries you would ideally like to be the default
     ideal_defaults = ["King", "Snohomish", "Pierce"]
 
     # Create a new list containing only the ideal defaults that actually exist in your county_list
@@ -200,7 +205,7 @@ if app_mode == "Compare Counties":
 
     # Use this "safe" list as the default for the widget
     multi_counties = st.sidebar.multiselect(
-        "Select up to 3 counties",
+        "Select up to 3 countries",
         county_list,
         default=valid_defaults,
         max_selections=3
@@ -247,4 +252,4 @@ if app_mode == "Compare Counties":
 
 
 st.markdown("---")
-st.markdown("<p style='text-align: center; color: #888;'>Prepared for the AICTE Internship Cycle 2 by Shuban Borkar</p>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center; color: #888;'>Prepared by B.Tech 4th Year CSE</p>", unsafe_allow_html=True)

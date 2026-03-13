@@ -1,0 +1,21 @@
+# Ignore local virtualenv bundled in this folder
+Lib/
+Scripts/
+share/
+etc/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Streamlit local config/cache
+.streamlit/
+
+# Secrets
+.env
+*.key
+*.pem
